@@ -1,0 +1,19 @@
+
+{% extends "layout.html" %}
+{% block content %}
+    <h1 class="mt-5">Phrasebooks</h1>
+    <a href="{{ url_for('new_phrasebook') }}" class="btn btn-primary mb-3">New Phrasebook</a>
+    <ul class="list-group">
+        {% for phrasebook in phrasebooks %}
+            <li class="list-group-item"><a href="{{ url_for('view_phrasebook', phrasebook_id=phrasebook.phrasebook_id) }}">{{ phrasebook.name }}</a></li>
+        {% endfor %}
+    </ul>
+
+    <h1 class="mt-5">Templates</h1>
+    <a href="{{ url_for('new_template') }}" class="btn btn-primary mb-3">New Template</a>
+    <ul class="list-group">
+        {% for template in templates %}
+            <li class="list-group-item">{{ template.template_name }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

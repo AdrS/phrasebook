@@ -1,0 +1,47 @@
+
+{% extends "layout.html" %}
+{% block content %}
+    <h1 class="mt-5">New Template</h1>
+    <form method="post">
+        <div class="mb-3">
+            <label for="template_name" class="form-label">Template Name</label>
+            <input type="text" class="form-control" id="template_name" name="template_name" required>
+        </div>
+
+        <div id="sections-container"></div>
+
+        <button type="button" class="btn btn-secondary" id="add-section">Add Section</button>
+        <button type="submit" class="btn btn-primary">Save Template</button>
+    </form>
+
+    <script>
+        document.getElementById('add-section').addEventListener('click', function() {
+            const sectionName = prompt('Enter section name:');
+            if (sectionName) {
+                const sectionsContainer = document.getElementById('sections-container');
+                const sectionDiv = document.createElement('div');
+                sectionDiv.classList.add('mb-3', 'p-3', 'border');
+                sectionDiv.innerHTML = `
+                    <h3>${sectionName}</h3>
+                    <input type="hidden" name="sections[]" value="${sectionName}">
+                    <div class="phrases-container"></div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary add-phrase">Add Phrase</button>
+                `;
+                sectionsContainer.appendChild(sectionDiv);
+
+                sectionDiv.querySelector('.add-phrase').addEventListener('click', function() {
+                    const phrase = prompt('Enter phrase:');
+                    if (phrase) {
+                        const phrasesContainer = sectionDiv.querySelector('.phrases-container');
+                        const phraseDiv = document.createElement('div');
+                        phraseDiv.classList.add('input-group', 'mb-2');
+                        phraseDiv.innerHTML = `
+                            <input type="text" class="form-control" name="phrases_${sectionName}[]" value="${phrase}" readonly>
+                        `;
+                        phrasesContainer.appendChild(phraseDiv);
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

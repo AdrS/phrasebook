@@ -1,0 +1,80 @@
+Write a phrasebook website. There is a home page showing a list of phrasebooks
+there are pages for. There is a link to add a new phrasebook. There also is a
+list of phrasebook templates. The phrasebook templates list related english
+phrases divided into sections with headings. There is a link on the home
+page and a link to add a new template.
+
+The new template page is as follows:
+- There is a text box to set the name of the template
+- There are text boxes with buttons to add new section headers to the template
+and to add new phrases to each section. Pressing the buttons should update
+the page's DOM and append the section or new phrase to the end.
+- At the bottom of the page there is a "save" button which sends a list of the
+section headers and phrases for each section to be saved in a database.
+
+The new phrasebook page is as follows:
+- There is a dropdown menu to select an existing template
+- A dropdown to select the language. The list of available languages should the
+list of languages available for the Google Cloud Translation API.
+- When a template is selected, the page should show each section heading. Under
+each header should be each of the phases for that section. Show the following
+text inputs with labels for each phrase:
+ 1) English: <an english phrase> (required)
+ 2) Translation: <translation of the phrase> (option)
+ 3) Romanization: <romanization of the translated phrase> (optional)
+Only show the romanization text input for lanugages with non-latin alphabets.
+- There should be buttons to delete sections and phrases copied from the
+template and to add sections and phrases missing from the template
+- At the bottom of the page is a save button. This button should save the list
+of sections, phases, and translations to a database. If the user did not
+provide a translations, the app should use the Google Cloud Python translation
+API to translate the phrase word. Additionally the app should use the
+text-to-speech API to generate an audio recording of the translated phrase.
+The audio files should be saved in a audio directory and the path saved in the
+database. If the translation uses a non-latin alphabet, the app should use the
+Google Cloud romanization API to romanize the translation.
+
+The page for viewing a phrasebook should show the section headings, english
+pharses, translations, optional romanizations, and audio retrieved from the
+database. The page should have a link to a page for editing the phrasebook.
+The edit page should be link the ne phrasebook page except pre-populate
+TODO: finish the edit page description
+
+The database schema should have the following tables and columns:
+Templates table:
+- Template id
+- Template name
+TemplateSections table:
+- Template id
+- Section id
+- Section name
+TemplatePhrases table
+- Template id
+- Section id
+- Position - index of the phrase in the section
+- Phrase
+
+PhraseBook table:
+- Phrase book id
+- Language code
+- Name
+
+PhraseBookSections table:
+- Phase book id
+- Section id
+- Name
+
+PhraseBookPhrases
+- Phrase book id
+- Section id
+- Position - index of the phrase in the section
+- Phrase - the original english phrase
+- Translation - the translation of the phrase into another language
+- RomanizedTranslation - the romanization of the translated phrase. e.g. For
+  Chinese this would be pinyin. This column is null for languages that already
+  use the roman alphabet.
+- Audio path - the path to an audio file with text-to-speech recording of the translations
+
+The web app should use Flask and sqlite3. As command line arguments, it should
+take the path to a Google Cloud service account json file, the path to the Flask
+templates, the path to the sqlite3 database.

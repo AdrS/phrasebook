@@ -1,0 +1,27 @@
+
+{% extends "layout.html" %}
+{% block content %}
+    <h1 class="mt-5">{{ phrasebook.name }}</h1>
+    <a href="{{ url_for('edit_phrasebook', phrasebook_id=phrasebook.phrasebook_id) }}" class="btn btn-secondary mb-3">Edit Phrasebook</a>
+
+    {% for section in phrasebook_data.sections %}
+        <h2 class="mt-4">{{ section.name }}</h2>
+        <ul class="list-group">
+            {% for phrase in section.phrases %}
+                <li class="list-group-item">
+                    <p><strong>English:</strong> {{ phrase.phrase }}</p>
+                    <p><strong>Translation:</strong> {{ phrase.translation }}</p>
+                    {% if phrase.romanized_translation %}
+                        <p><strong>Romanization:</strong> {{ phrase.romanized_translation }}</p>
+                    {% endif %}
+                    {% if phrase.audio_path %}
+                        <audio controls>
+                            <source src="{{ url_for('static', filename=phrase.audio_path) }}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+{% endblock %}

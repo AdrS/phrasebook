@@ -1,0 +1,18 @@
+
+{% extends "layout.html" %}
+{% block content %}
+    <h1 class="mt-5">Edit Phrasebook: {{ phrasebook.name }}</h1>
+    <form method="post">
+        {% for section in phrasebook_data.sections %}
+            <h2 class="mt-4">{{ section.name }}</h2>
+            {% for phrase in section.phrases %}
+                <div class="mb-3">
+                    <label class="form-label">English: {{ phrase.phrase }}</label>
+                    <input type="text" class="form-control" name="translations[]" value="{{ phrase.translation }}">
+                    <input type="text" class="form-control" name="romanizations[]" value="{{ phrase.romanized_translation }}">
+                </div>
+            {% endfor %}
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+{% endblock %}
